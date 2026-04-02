@@ -1,9 +1,11 @@
 import React from 'react';
 import { BsCart2 } from "react-icons/bs";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { b } from './redux/counterSlice';
 
 const Navbar = () => {
 
+    const dispatch =  useDispatch()
     const cnt = useSelector(v => v.counter.value)
 
     return (
@@ -31,7 +33,7 @@ const Navbar = () => {
                     <li><a>Item 3</a></li>
                 </ul>
             </div>
-            <div className="navbar-end">
+            <div onClick={() => dispatch(b())} className="navbar-end">
                 <h2 className='text-3xl relative'><BsCart2 /></h2>
                 <p className='absolute top-1 right-8 border py-0.5 px-2 rounded-full bg-red-600 text-sm'>{cnt}</p>
             </div>

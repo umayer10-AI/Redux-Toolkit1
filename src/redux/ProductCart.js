@@ -9,7 +9,7 @@ export const fetchApi = createAsyncThunk("products", async() => {
 const initialState = {
     items: [],
     status: undefined,
-    error: null
+    error: null,
 }
 
 export const productCart = createSlice({
